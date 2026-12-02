@@ -4,11 +4,11 @@ All three families are licensed under the SIL Open Font License, Version 1.1,
 which permits bundling and redistribution with this app. Full license text:
 <https://openfontlicense.org/open-font-license-official-text/>
 
-| File | Family | Copyright |
-| --- | --- | --- |
-| `manrope-variable-latin.woff2` | [Manrope](https://fonts.google.com/specimen/Manrope) | Copyright 2018 The Manrope Project Authors |
-| `ibm-plex-mono-500-latin.woff2`, `ibm-plex-mono-600-latin.woff2` | [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) | Copyright 2017 IBM Corp. |
-| `noto-sans-sc-tiles.woff2` | [Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) | Copyright 2014-2021 Adobe (http://www.adobe.com/) |
+| File                                                             | Family                                                              | Copyright                                         |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------- |
+| `manrope-variable-latin.woff2`                                   | [Manrope](https://fonts.google.com/specimen/Manrope)                | Copyright 2018 The Manrope Project Authors        |
+| `ibm-plex-mono-500-latin.woff2`, `ibm-plex-mono-600-latin.woff2` | [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono)    | Copyright 2017 IBM Corp.                          |
+| `noto-sans-sc-tiles.woff2`                                       | [Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) | Copyright 2014-2021 Adobe (http://www.adobe.com/) |
 
 ## How these were produced
 

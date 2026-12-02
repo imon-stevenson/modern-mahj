@@ -15,8 +15,7 @@ export function useAutoHideHeader(): boolean {
     const measure = () => {
       raf = 0
       const y = Math.max(0, window.scrollY)
-      const headerH =
-        document.getElementById("app-header")?.offsetHeight ?? 72
+      const headerH = document.getElementById("app-header")?.offsetHeight ?? 72
       if (y <= headerH) {
         setHidden(false)
       } else if (y > lastY + DELTA) {

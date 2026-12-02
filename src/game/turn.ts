@@ -1,7 +1,7 @@
-import type { CallKind, PlayerState, Seat, Tile } from './types'
-import { SEATS } from './types'
-import { tilesEqual } from './tiles'
-import { rightOf } from './charleston'
+import type { CallKind, PlayerState, Seat, Tile } from "./types"
+import { SEATS } from "./types"
+import { tilesEqual } from "./tiles"
+import { rightOf } from "./charleston"
 
 // Play order is counterclockwise: east → north → west → south → east.
 export function nextSeat(seat: Seat): Seat {
@@ -10,7 +10,7 @@ export function nextSeat(seat: Seat): Seat {
 
 // How many identical (non-joker) tiles the seat holds that match `tile`.
 export function matchingInRack(rack: readonly Tile[], tile: Tile): number {
-  return rack.filter((t) => t.kind !== 'joker' && tilesEqual(t, tile)).length
+  return rack.filter((t) => t.kind !== "joker" && tilesEqual(t, tile)).length
 }
 
 // Non-mahjong calls available on a discard for this seat, given only their
@@ -18,32 +18,32 @@ export function matchingInRack(rack: readonly Tile[], tile: Tile): number {
 export function possibleCallsForDiscard(
   rack: readonly Tile[],
   tile: Tile,
-): ('pung' | 'kong')[] {
+): ("pung" | "kong")[] {
   const naturals = matchingInRack(rack, tile)
-  const jokers = rack.filter((t) => t.kind === 'joker').length
+  const jokers = rack.filter((t) => t.kind === "joker").length
   // Jokers can fill a pung/kong claim alongside the natural matches. A claim is
   // the discard + `fillers` tiles from your rack (naturals and/or jokers): pung
   // needs 2, kong needs 3. Pung is suppressed once you already hold 3 naturals,
   // since a pure-natural kong is then strictly better.
   const fillers = naturals + jokers
-  const calls: ('pung' | 'kong')[] = []
-  if (fillers >= 2 && naturals < 3) calls.push('pung')
-  if (fillers >= 3) calls.push('kong')
+  const calls: ("pung" | "kong")[] = []
+  if (fillers >= 2 && naturals < 3) calls.push("pung")
+  if (fillers >= 3) calls.push("kong")
   return calls
 }
 
 // Rank calls for priority. Higher number = higher priority.
 export function callPriority(kind: CallKind): number {
   switch (kind) {
-    case 'mahjong':
+    case "mahjong":
       return 5
-    case 'sextet':
+    case "sextet":
       return 4
-    case 'quint':
+    case "quint":
       return 3
-    case 'kong':
+    case "kong":
       return 2
-    case 'pung':
+    case "pung":
       return 1
   }
 }
@@ -85,7 +85,7 @@ export function takeMatchingFromRack(
   const taken: Tile[] = []
   const remaining: Tile[] = []
   for (const t of rack) {
-    if (taken.length < count && t.kind !== 'joker' && tilesEqual(t, tile)) {
+    if (taken.length < count && t.kind !== "joker" && tilesEqual(t, tile)) {
       taken.push(t)
     } else {
       remaining.push(t)
@@ -112,7 +112,7 @@ export type CalledExposureTiles = {
 // Which tiles the caller contributes from their rack for a pung/kong of the
 // given discard: natural matches first, then jokers to fill the remainder.
 export function tilesForCall(
-  kind: Exclude<CallKind, 'mahjong'>,
+  kind: Exclude<CallKind, "mahjong">,
   discard: Tile,
   rack: readonly Tile[],
 ): CalledExposureTiles {
@@ -121,12 +121,12 @@ export function tilesForCall(
   // Prefer natural matches...
   for (const t of rack) {
     if (taken.length >= need) break
-    if (t.kind !== 'joker' && tilesEqual(t, discard)) taken.push(t)
+    if (t.kind !== "joker" && tilesEqual(t, discard)) taken.push(t)
   }
   // ...then top up with jokers.
   for (const t of rack) {
     if (taken.length >= need) break
-    if (t.kind === 'joker') taken.push(t)
+    if (t.kind === "joker") taken.push(t)
   }
   if (taken.length < need) {
     throw new Error(`not enough naturals + jokers in rack to form ${kind}`)

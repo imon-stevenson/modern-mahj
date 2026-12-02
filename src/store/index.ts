@@ -14,7 +14,12 @@ import type {
 import { SEATS } from "../game/types"
 import { createRng } from "../game/rng"
 import { dealFromWall, drawFromWall } from "../game/wall"
-import { applyPass, isBlindPass, nextPass, passTarget } from "../game/charleston"
+import {
+  applyPass,
+  isBlindPass,
+  nextPass,
+  passTarget,
+} from "../game/charleston"
 import { botFor } from "../game/bots"
 import type { BotCtx } from "../game/bots"
 import type { NMJLHand } from "../game/hands/schema"
@@ -95,6 +100,10 @@ export type MahjState = {
   botDelayMs: number
   callTimerMs: number
   rngSeed: number
+  // Unique id for the current deal, used to record each finished game exactly
+  // once for a signed-in player. null before the first deal (and in saves from
+  // before this field existed, whose results are simply not recorded).
+  gameId: string | null
 
   phase: GamePhase
   wall: Tile[]
@@ -331,7 +340,9 @@ function resolveBotCalls(
     const after = next.players?.[winner.seat].exposures ?? []
     // Mahjong adds no exposure; only highlight a genuinely new one.
     const highlight =
-      after.length > before ? after[after.length - 1]!.tiles.map((t) => t.id) : []
+      after.length > before
+        ? after[after.length - 1]!.tiles.map((t) => t.id)
+        : []
     flashBotAction(
       winner.seat,
       callFlashText(winner.kind, tile, discarder),
@@ -383,6 +394,7 @@ export const useMahjStore = create<MahjState>()(
       botDelayMs: 800,
       callTimerMs: callTimerForDifficulty("intermediate"),
       rngSeed: 1,
+      gameId: null,
 
       phase: "setup",
       wall: [],
@@ -432,6 +444,7 @@ export const useMahjStore = create<MahjState>()(
         set({
           cardYear,
           rngSeed: seed,
+          gameId: crypto.randomUUID(),
           phase: "charleston",
           wall,
           players,
@@ -1016,6 +1029,7 @@ export const useMahjStore = create<MahjState>()(
         botDelayMs: state.botDelayMs,
         callTimerMs: state.callTimerMs,
         rngSeed: state.rngSeed,
+        gameId: state.gameId,
         phase: state.phase,
         wall: state.wall,
         players: state.players,

@@ -1,8 +1,8 @@
-import type { PlayerState, Seat, Tile } from './types'
-import { SEATS } from './types'
-import { createFullTileSet } from './tiles'
-import { shuffleInPlace } from './rng'
-import type { Rng } from './rng'
+import type { PlayerState, Seat, Tile } from "./types"
+import { SEATS } from "./types"
+import { createFullTileSet } from "./tiles"
+import { shuffleInPlace } from "./rng"
+import type { Rng } from "./rng"
 
 export type Deal = {
   wall: Tile[]
@@ -30,10 +30,10 @@ export function dealFromWall(rng: Rng, isBot: (seat: Seat) => boolean): Deal {
   ) as unknown as Record<Seat, PlayerState>
 
   for (const seat of SEATS) {
-    const count = seat === 'east' ? 14 : 13
+    const count = seat === "east" ? 14 : 13
     for (let i = 0; i < count; i++) {
       const tile = wall.shift()
-      if (!tile) throw new Error('wall exhausted during deal')
+      if (!tile) throw new Error("wall exhausted during deal")
       players[seat].rack.push(tile)
     }
   }
@@ -41,7 +41,10 @@ export function dealFromWall(rng: Rng, isBot: (seat: Seat) => boolean): Deal {
   return { wall, players }
 }
 
-export function drawFromWall(wall: Tile[]): { tile: Tile | null; wall: Tile[] } {
+export function drawFromWall(wall: Tile[]): {
+  tile: Tile | null
+  wall: Tile[]
+} {
   if (wall.length === 0) return { tile: null, wall }
   const [tile, ...rest] = wall
   return { tile: tile!, wall: rest }

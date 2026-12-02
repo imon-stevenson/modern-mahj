@@ -1,5 +1,5 @@
-import type { Exposure, ExposureKind, Tile } from './types'
-import { tilesEqual } from './tiles'
+import type { Exposure, ExposureKind, Tile } from "./types"
+import { tilesEqual } from "./tiles"
 
 const REQUIRED_SIZE: Record<ExposureKind, number> = {
   pair: 2,
@@ -31,16 +31,22 @@ export function validateExposure(
 ): ValidationResult {
   const required = REQUIRED_SIZE[kind]
   if (tiles.length !== required) {
-    return { ok: false, reason: `${kind} requires ${required} tiles, got ${tiles.length}` }
+    return {
+      ok: false,
+      reason: `${kind} requires ${required} tiles, got ${tiles.length}`,
+    }
   }
-  const jokers = tiles.filter((t) => t.kind === 'joker')
+  const jokers = tiles.filter((t) => t.kind === "joker")
   if (jokers.length > 0 && !ALLOWS_JOKERS[kind]) {
     return { ok: false, reason: `${kind} does not allow jokers` }
   }
-  const naturals = tiles.filter((t) => t.kind !== 'joker')
+  const naturals = tiles.filter((t) => t.kind !== "joker")
   for (const t of naturals) {
     if (!tilesEqual(t, target)) {
-      return { ok: false, reason: `natural tile does not match target identity` }
+      return {
+        ok: false,
+        reason: `natural tile does not match target identity`,
+      }
     }
   }
   return { ok: true }
@@ -56,6 +62,6 @@ export function buildExposure(
   return {
     kind,
     tiles,
-    jokerIds: tiles.filter((t) => t.kind === 'joker').map((t) => t.id),
+    jokerIds: tiles.filter((t) => t.kind === "joker").map((t) => t.id),
   }
 }

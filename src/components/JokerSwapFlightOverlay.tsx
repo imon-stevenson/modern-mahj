@@ -12,7 +12,14 @@ export function JokerSwapFlightOverlay(): React.ReactElement | null {
   if (!active) return null
 
   return (
-    <div style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 200 }}>
+    <div
+      style={{
+        position: "fixed",
+        inset: 0,
+        pointerEvents: "none",
+        zIndex: 200,
+      }}
+    >
       {clones.map((c) => {
         const style: CSSProperties = {
           position: "absolute",

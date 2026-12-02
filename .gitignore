@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local SQLite database for the account API (npx vercel dev)
+local.db*
+.vercel
+.env*.local

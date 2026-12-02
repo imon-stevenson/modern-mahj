@@ -2,7 +2,8 @@ import { useEffect, useState } from "react"
 
 // Query matches only a phone held in portrait: a touch device (coarse pointer),
 // portrait orientation, and phone-width (<=540px in portrait excludes tablets).
-const PHONE_PORTRAIT = "(orientation: portrait) and (pointer: coarse) and (max-width: 540px)"
+const PHONE_PORTRAIT =
+  "(orientation: portrait) and (pointer: coarse) and (max-width: 540px)"
 const NUDGE_MS = 5000
 
 // Transient overlay nudging phone users in portrait to rotate to landscape.
@@ -67,7 +68,14 @@ export function RotateNudge(): React.ReactElement | null {
             stroke="var(--gold)"
             strokeWidth="3"
           />
-          <rect x="54" y="84" width="12" height="3" rx="1.5" fill="var(--gold)" />
+          <rect
+            x="54"
+            y="84"
+            width="12"
+            height="3"
+            rx="1.5"
+            fill="var(--gold)"
+          />
         </g>
         {/* curved rotation arrows around the phone */}
         <path

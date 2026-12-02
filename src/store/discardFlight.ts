@@ -1,5 +1,5 @@
-import { create } from 'zustand'
-import type { Seat, Tile } from '../game/types'
+import { create } from "zustand"
+import type { Seat, Tile } from "../game/types"
 
 // A tiny, non-persisted store for the "discarded tile flies to the pile"
 // animation. One tile in flight at a time (turns are sequential). Kept separate
@@ -33,18 +33,18 @@ export const useDiscardFlightStore = create<DiscardFlightState>((set) => ({
 
 function prefersReducedMotion(): boolean {
   return (
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
   )
 }
 
 // Animate the discarded tile from the discarding player's seat panel to the
 // center discard pile. No-op (and nothing hidden) under reduced motion.
 export function flyDiscard(seat: Seat, tile: Tile): void {
-  if (prefersReducedMotion() || typeof document === 'undefined') return
+  if (prefersReducedMotion() || typeof document === "undefined") return
   const fromEl = document.getElementById(`seat-${seat}`)
-  const toEl = document.getElementById('discard-pile')
+  const toEl = document.getElementById("discard-pile")
   if (!fromEl || !toEl) return
 
   const fr = fromEl.getBoundingClientRect()

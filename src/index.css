@@ -2,8 +2,8 @@
    intentionally NOT imported: the app has its own reset below and relies on some
    browser defaults, so pulling Preflight in would restyle bare buttons/lists. */
 @layer theme, base, components, utilities;
-@import 'tailwindcss/theme.css' layer(theme);
-@import 'tailwindcss/utilities.css' layer(utilities);
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
 
 /* ============================================================
    Self-hosted fonts. These used to come from the Google Fonts CDN, which made
@@ -13,37 +13,38 @@
    See src/assets/fonts/LICENSE.md for provenance and licensing.
    ============================================================ */
 @font-face {
-  font-family: 'Manrope';
+  font-family: "Manrope";
   font-style: normal;
   font-weight: 500 800;
   font-display: swap;
-  src: url('./assets/fonts/manrope-variable-latin.woff2') format('woff2');
+  src: url("./assets/fonts/manrope-variable-latin.woff2") format("woff2");
 }
 @font-face {
-  font-family: 'IBM Plex Mono';
+  font-family: "IBM Plex Mono";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('./assets/fonts/ibm-plex-mono-500-latin.woff2') format('woff2');
+  src: url("./assets/fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
 }
 @font-face {
-  font-family: 'IBM Plex Mono';
+  font-family: "IBM Plex Mono";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('./assets/fonts/ibm-plex-mono-600-latin.woff2') format('woff2');
+  src: url("./assets/fonts/ibm-plex-mono-600-latin.woff2") format("woff2");
 }
 /* A 16-glyph subset covering only the characters printed on tile faces. The
    unicode-range keeps the browser from ever consulting it for Latin text, and
    must be kept in sync with the subset itself—see the LICENSE.md note. */
 @font-face {
-  font-family: 'Noto Sans SC';
+  font-family: "Noto Sans SC";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('./assets/fonts/noto-sans-sc-tiles.woff2') format('woff2');
-  unicode-range: U+4e00, U+4e03, U+4e09, U+4e2d, U+4e5d, U+4e8c, U+4f0d,
-    U+516b, U+516d, U+5317, U+5357, U+56db, U+6771, U+767c, U+842c, U+897f;
+  src: url("./assets/fonts/noto-sans-sc-tiles.woff2") format("woff2");
+  unicode-range:
+    U+4e00, U+4e03, U+4e09, U+4e2d, U+4e5d, U+4e8c, U+4f0d, U+516b, U+516d,
+    U+5317, U+5357, U+56db, U+6771, U+767c, U+842c, U+897f;
 }
 
 /* ============================================================
@@ -83,8 +84,9 @@
   --color-felt-ink-mute: oklch(0.7 0.02 255);
 
   /* Type */
-  --font-ui: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-ui:
+    "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   --radius-lg: 20px;
   --radius-md: 14px;
@@ -175,7 +177,10 @@
     @apply rounded-sm border border-solid border-transparent whitespace-nowrap;
     font: 700 13px var(--font-ui);
     padding: 10px 18px;
-    transition: filter 120ms ease, background 120ms ease, transform 80ms ease;
+    transition:
+      filter 120ms ease,
+      background 120ms ease,
+      transform 80ms ease;
   }
   .btn:active:not(:disabled) {
     @apply translate-y-px;
@@ -422,9 +427,9 @@
   grid-template-rows: auto 1fr auto;
   min-height: 660px;
   grid-template-areas:
-    'west   west   west'
-    'south  center north'
-    'east   east   east';
+    "west   west   west"
+    "south  center north"
+    "east   east   east";
 }
 
 /* Opponent hidden-tile row: wraps by default, single straight line ≥1000px. */

@@ -5,7 +5,14 @@ import { validateJokerSwap } from "../game/jokerSwap"
 import { useMahjStore } from "./index"
 
 export type SwapSource = { seat: Seat; exposureIndex: number; jokerId: string }
-type Clone = { key: string; tile: Tile; fromX: number; fromY: number; toX: number; toY: number }
+type Clone = {
+  key: string
+  tile: Tile
+  fromX: number
+  fromY: number
+  toX: number
+  toY: number
+}
 
 const SHAKE_MS = 450
 export const SWAP_FLIGHT_MS = 480
@@ -39,7 +46,14 @@ export const useJokerSwapUi = create<JokerSwapUiState>((set, get) => ({
     }
   },
   clearSwap: () =>
-    set({ source: null, pendingRackId: null, shakeIds: [], hiddenIds: [], clones: [], active: false }),
+    set({
+      source: null,
+      pendingRackId: null,
+      shakeIds: [],
+      hiddenIds: [],
+      clones: [],
+      active: false,
+    }),
   _set: (p) => set(p),
 }))
 
@@ -56,11 +70,18 @@ function rectOf(tileId: string): { x: number; y: number } | null {
   const el = document.querySelector(`[data-tile-id="${cssEscape(tileId)}"]`)
   if (!el) return null
   const r = el.getBoundingClientRect()
-  return { x: r.left + r.width / 2 - CLONE_W / 2, y: r.top + (r.height - CLONE_W * 1.375) / 2 }
+  return {
+    x: r.left + r.width / 2 - CLONE_W / 2,
+    y: r.top + (r.height - CLONE_W * 1.375) / 2,
+  }
 }
 
 function cssEscape(s: string): string {
-  if (typeof window !== "undefined" && window.CSS && typeof CSS.escape === "function") {
+  if (
+    typeof window !== "undefined" &&
+    window.CSS &&
+    typeof CSS.escape === "function"
+  ) {
     return CSS.escape(s)
   }
   return s.replace(/["\\]/g, "\\$&")
@@ -85,7 +106,10 @@ export function attemptJokerSwap(offeredTileId: string): boolean {
 
   const v = validateJokerSwap(game.players, offer)
   if (!v.ok) {
-    ui._set({ pendingRackId: offeredTileId, shakeIds: [src.jokerId, offeredTileId] })
+    ui._set({
+      pendingRackId: offeredTileId,
+      shakeIds: [src.jokerId, offeredTileId],
+    })
     window.setTimeout(() => useJokerSwapUi.getState().clearSwap(), SHAKE_MS)
     return true
   }
@@ -95,22 +119,42 @@ export function attemptJokerSwap(offeredTileId: string): boolean {
     useJokerSwapUi.getState().clearSwap()
   }
 
-  const jokerTile = game.players[src.seat].exposures[src.exposureIndex]?.tiles.find(
-    (t) => t.id === src.jokerId,
-  )
+  const jokerTile = game.players[src.seat].exposures[
+    src.exposureIndex
+  ]?.tiles.find((t) => t.id === src.jokerId)
   const natTile = game.players.east.rack.find((t) => t.id === offeredTileId)
   const jokerRect = rectOf(src.jokerId)
   const natRect = rectOf(offeredTileId)
 
-  if (prefersReducedMotion() || !jokerTile || !natTile || !jokerRect || !natRect) {
+  if (
+    prefersReducedMotion() ||
+    !jokerTile ||
+    !natTile ||
+    !jokerRect ||
+    !natRect
+  ) {
     applyNow()
     return true
   }
 
   // Cross the two tiles: joker → the natural's spot, natural → the joker's slot.
   const clones: Clone[] = [
-    { key: jokerTile.id, tile: jokerTile, fromX: jokerRect.x, fromY: jokerRect.y, toX: natRect.x, toY: natRect.y },
-    { key: natTile.id, tile: natTile, fromX: natRect.x, fromY: natRect.y, toX: jokerRect.x, toY: jokerRect.y },
+    {
+      key: jokerTile.id,
+      tile: jokerTile,
+      fromX: jokerRect.x,
+      fromY: jokerRect.y,
+      toX: natRect.x,
+      toY: natRect.y,
+    },
+    {
+      key: natTile.id,
+      tile: natTile,
+      fromX: natRect.x,
+      fromY: natRect.y,
+      toX: jokerRect.x,
+      toY: jokerRect.y,
+    },
   ]
   ui._set({
     pendingRackId: offeredTileId,

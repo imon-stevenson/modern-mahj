@@ -26,13 +26,13 @@ Click **Start Game**, choose a difficulty, and take your seat at the Mahjong tab
 
 ### Other commands
 
-| Command           | What it does                                         |
-| ----------------- | ---------------------------------------------------- |
-| `npm run dev`     | Start the Vite dev server with hot-module reload     |
-| `npm run build`   | Type-check (`tsc -b`) and produce a production build |
-| `npm run preview` | Serve the production build from `dist/` locally      |
-| `npm run lint`    | Run ESLint across the project                        |
-| `npm run generate:pwa-assets` | Re-raster the app icons from `public/app-icon.svg` |
+| Command                       | What it does                                         |
+| ----------------------------- | ---------------------------------------------------- |
+| `npm run dev`                 | Start the Vite dev server with hot-module reload     |
+| `npm run build`               | Type-check (`tsc -b`) and produce a production build |
+| `npm run preview`             | Serve the production build from `dist/` locally      |
+| `npm run lint`                | Run ESLint across the project                        |
+| `npm run generate:pwa-assets` | Re-raster the app icons from `public/app-icon.svg`   |
 
 ## Install it / play offline
 

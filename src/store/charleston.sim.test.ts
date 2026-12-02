@@ -48,7 +48,9 @@ describe("charleston simulation", () => {
         const state = useMahjStore.getState()
         const charleston = state.charleston
         if (charleston.pass === null) {
-          state.agreeSecondCharleston(charleston.secondCharlestonAgreed === null)
+          state.agreeSecondCharleston(
+            charleston.secondCharlestonAgreed === null,
+          )
           continue
         }
         if (charleston.pass === "courtesy") {

@@ -7,6 +7,7 @@ import { RotateNudge } from "./components/RotateNudge"
 import { EmojiRain } from "./components/EmojiRain"
 import { ShowHandOverlay } from "./components/ShowHandOverlay"
 import { PauseButton } from "./components/PauseButton"
+import { AccountButton } from "./components/AccountButton"
 import { UpdatePrompt } from "./components/UpdatePrompt"
 import { useBotTurns } from "./hooks/useBotTurns"
 import { useAutoHideHeader } from "./hooks/useAutoHideHeader"
@@ -34,6 +35,7 @@ export default function App(): React.ReactElement {
         <div className="flex items-center gap-3">
           <PauseButton />
           <NewGameButton />
+          <AccountButton />
         </div>
       </header>
 

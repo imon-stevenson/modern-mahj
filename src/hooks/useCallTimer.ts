@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { useMahjStore } from '../store'
+import { useEffect, useState } from "react"
+import { useMahjStore } from "../store"
 
 // Ticks a live "seconds remaining" for the call prompt, and auto-passes when
 // the deadline expires. If the call has no deadline (beginner mode), this is

@@ -158,7 +158,9 @@ describe("Charleston blind pass", () => {
       expect(after.players.east.rack.find((t) => t.id === id)).toBeUndefined()
     }
     // The unchosen face-down tile joins the rack, face-up.
-    expect(after.players.east.rack.find((t) => t.id === keptBlind)).toBeDefined()
+    expect(
+      after.players.east.rack.find((t) => t.id === keptBlind),
+    ).toBeDefined()
     expect(after.charleston.blindPool).toEqual([])
   })
 
@@ -176,7 +178,10 @@ describe("Charleston blind pass", () => {
         ...mid.charleston,
         selections: {
           ...mid.charleston.selections,
-          east: [blindPick, ...mid.players.east.rack.slice(0, 2).map((t) => t.id)],
+          east: [
+            blindPick,
+            ...mid.players.east.rack.slice(0, 2).map((t) => t.id),
+          ],
           south: mid.players.south.rack.slice(0, 3).map((t) => t.id),
           west: mid.players.west.rack.slice(0, 3).map((t) => t.id),
           north: mid.players.north.rack.slice(0, 3).map((t) => t.id),
@@ -202,9 +207,7 @@ describe("Charleston blind pass", () => {
     armPass("firstAcross")
     useMahjStore.getState().advanceCharleston()
 
-    const pooled = useMahjStore
-      .getState()
-      .charleston.blindPool.map((t) => t.id)
+    const pooled = useMahjStore.getState().charleston.blindPool.map((t) => t.id)
     expect(pooled).toHaveLength(3)
 
     useMahjStore.getState().setBlindChoice(false)
