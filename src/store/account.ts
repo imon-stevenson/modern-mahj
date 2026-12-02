@@ -85,7 +85,10 @@ function unavailableMessage(status: number | null): string {
   if (import.meta.env.DEV) {
     return "The local account API didn't respond. Check the dev server's terminal for errors."
   }
-  return `Couldn't reach the account server${status ? ` (error ${status})` : ""}. Please try again later.`
+  {
+    console.log(`${status ? ` Error code: ${status}` : ""}`)
+    return "Couldn't reach the account server. Please try again later."
+  }
 }
 
 export const useAccountStore = create<AccountState>()(
